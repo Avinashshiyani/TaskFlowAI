@@ -8,6 +8,7 @@ const dns = require("dns");
 const authRoutes = require("./routes/auth");
 const taskRoutes = require("./routes/task");
 const authMiddleWare = require("./middleware/authMiddleware");
+const aiRoutes = require("./routes/ai");
 
 // middleware
 app.use(cors());
@@ -30,7 +31,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
-
+app.use("/api/ai", aiRoutes);
 app.listen(PORT, () => {
   console.log("App running in PORT", PORT);
 });
